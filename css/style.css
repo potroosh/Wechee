@@ -405,3 +405,52 @@ h1{text-wrap:balance}
 html[lang="fa"] .hero h1{font-size:clamp(1.8rem,4.7vw,4.3rem);line-height:1.35}
 html[lang="fa"] .hero h1 .l{white-space:nowrap}
 @media (max-width:760px){html[lang="fa"] .hero h1{font-size:clamp(1.7rem,8.4vw,2.6rem)}}
+
+/* ---------- Logo motion: letters fold into the dot, dot becomes a pill ---------- */
+.logo-anim .lm{--H:30px;--W:calc(var(--H) * 785 / 96);position:relative;display:block;height:var(--H);width:var(--W)}
+.logo-anim .lt{position:absolute;top:0;height:100%;left:calc(var(--l) * 100%);width:calc(var(--w) * 100%);transform-origin:50% 50%;will-change:transform}
+.logo-anim .pill{
+  position:absolute;right:calc(0.0012 * var(--W));bottom:calc(var(--H) * 0.0104);
+  width:calc(var(--W) * 0.0599);height:calc(var(--H) * 0.4792);border-radius:999px;
+  background:var(--orange);opacity:0;overflow:hidden;display:flex;align-items:center;justify-content:center;pointer-events:none
+}
+.logo-anim .pill-t{
+  font-family:var(--font-display-en);font-weight:800;font-size:10.5px;letter-spacing:.14em;color:#0B0B0B;
+  white-space:nowrap;transform:translateY(160%)
+}
+.logo-anim.play .lt:not(.dot-l){animation:lmFold 1.9s both}
+.logo-anim.play .dot-l{animation:lmDot 1.9s both}
+.logo-anim.play .pill{animation:lmPill 1.9s both}
+.logo-anim.play .pill-t{animation:lmLabel 1.9s both}
+@keyframes lmFold{
+  0%{transform:translateX(0) scaleX(1);opacity:1;animation-timing-function:cubic-bezier(.55,0,.85,.35)}
+  16%{opacity:1}
+  24%{transform:translateX(calc(var(--cx) * var(--W))) scaleX(.08);opacity:0}
+  70%{transform:translateX(calc(var(--cx) * var(--W))) scaleX(.08);opacity:0;animation-timing-function:cubic-bezier(.2,.9,.28,1.3)}
+  76%{opacity:1}
+  100%{transform:translateX(0) scaleX(1);opacity:1}
+}
+@keyframes lmDot{
+  0%{transform:scale(1);animation-timing-function:cubic-bezier(.3,0,.3,1)}
+  20%{transform:scale(1.35);opacity:1}
+  23%{opacity:1}
+  25%,70%{transform:scale(1);opacity:0}
+  74%,100%{transform:scale(1);opacity:1}
+}
+@keyframes lmPill{
+  0%,23%{opacity:0;width:calc(var(--W) * 0.0599);height:calc(var(--H) * 0.4792)}
+  24%{opacity:1;width:calc(var(--W) * 0.0599);height:calc(var(--H) * 0.4792);animation-timing-function:cubic-bezier(.2,.9,.25,1.15)}
+  42%,62%{opacity:1;width:calc(var(--W) * 0.92);height:var(--H);animation-timing-function:cubic-bezier(.6,0,.4,1)}
+  74%{opacity:1;width:calc(var(--W) * 0.0599);height:calc(var(--H) * 0.4792)}
+  75%,100%{opacity:0;width:calc(var(--W) * 0.0599);height:calc(var(--H) * 0.4792)}
+}
+@keyframes lmLabel{
+  0%,38%{transform:translateY(160%);animation-timing-function:cubic-bezier(.2,.9,.3,1)}
+  48%,58%{transform:translateY(0);animation-timing-function:cubic-bezier(.6,0,.9,.4)}
+  64%,100%{transform:translateY(-160%)}
+}
+@media (max-width:760px){
+  .logo-anim .lm{--H:22px}
+  .logo-anim .pill-t{font-size:8px;letter-spacing:.08em}
+}
+@media (prefers-reduced-motion:reduce){.logo-anim.play *{animation:none!important}}
