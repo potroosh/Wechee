@@ -159,7 +159,7 @@ window.I18N = {
     "cases.shots": "اسکرین‌شات‌های داشبورد Google Ads",
     "cases.zoom": "روی هر تصویر بزنید تا بزرگ شود.",
     "cases.tag.viral": "ریلز وایرال",
-    "cases.reels": "ریلزهای وایرال",
+    "cases.reels": "ریلزهای پربازدید",
     "cases.views": "بازدید",
     "cases.watch": "دیدن ریلز در اینستاگرام",
     "cases.ig": "آمار اینستاگرام در ۳۰ روز",
@@ -167,6 +167,10 @@ window.I18N = {
     "cases.shares": "اشتراک‌گذاری",
     "cases.saves": "ذخیره",
     "brands.kicker": "همکاری‌ها",
+    "cases.reels.sub": "منتخبی از ریلزهایی که برای Istmoon ساختیم، به ترتیب بازدید.",
+    "cases.collab": "ویدیوهای همکاری",
+    "cases.collab.sub": "چند نمونه از ویدیوهایی که با هم تولید کردیم؛ روی هر کدام بزنید تا پخش شود.",
+    "cases.plays": "پخش یک ریلز",
     "photo.ph": "عکس شما اینجا قرار می‌گیرد"
   },
 
@@ -325,7 +329,7 @@ window.I18N = {
     "cases.shots": "Google Ads dashboard screenshots",
     "cases.zoom": "Tap any image to enlarge it.",
     "cases.tag.viral": "Viral Reels",
-    "cases.reels": "Viral Reels",
+    "cases.reels": "Top-performing Reels",
     "cases.views": "views",
     "cases.watch": "Watch the Reel on Instagram",
     "cases.ig": "Instagram insights, 30 days",
@@ -333,6 +337,10 @@ window.I18N = {
     "cases.shares": "shares",
     "cases.saves": "saves",
     "brands.kicker": "Clients",
+    "cases.reels.sub": "A selection of the Reels we made for Istmoon, sorted by views.",
+    "cases.collab": "Videos we made together",
+    "cases.collab.sub": "A few of the videos we produced together. Tap one to play it.",
+    "cases.plays": "plays on one Reel",
     "photo.ph": "Your photo goes here"
   }
 };

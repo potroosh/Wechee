@@ -86,8 +86,8 @@
     const w = WORKS[i];
     const body = box.querySelector(".lb-media");
     body.innerHTML = w.type === "video"
-      ? `<video src="${w.src}" poster="${w.poster}" controls autoplay playsinline></video>`
-      : `<img src="${w.src}" alt="">`;
+      ? `<video src="${w.src}" poster="${w.poster}" controls autoplay playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture></video>`
+      : `<img src="${w.src}" alt="" draggable="false">`;
     box.querySelector(".lb-cap").textContent = w[lang()];
     box.classList.add("open");
     document.body.style.overflow = "hidden";
@@ -108,39 +108,125 @@
   }));
   document.querySelectorAll(".case-modal").forEach(m => m.addEventListener("click", e => {
     if (e.target === m || e.target.closest(".cm-close")) { m.classList.remove("open"); document.body.style.overflow = ""; }
-    const shot = e.target.closest(".shot img");
+    const shotF = e.target.closest(".shot");
+    const shot = shotF && shotF.querySelector("img");
     if (shot) {
-      box.querySelector(".lb-media").innerHTML = `<img src="${shot.getAttribute("src")}" alt="">`;
+      box.querySelector(".lb-media").innerHTML = `<img src="${shot.getAttribute("src")}" alt="" draggable="false">`;
       box.querySelector(".lb-cap").textContent = "";
       box.classList.add("open", "wide");
     }
   }));
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !box.classList.contains("open")) document.querySelectorAll(".case-modal.open").forEach(m => { m.classList.remove("open"); document.body.style.overflow = ""; }); });
 
-  /* brands: stepped list, active name big beside the tile, neighbours fade by distance */
-  const sl = document.querySelector(".steplist");
-  if (sl) {
-    const items = [...sl.querySelectorAll(".sl-item")], n = items.length;
-    const ini = sl.querySelector(".sl-ini"), tile = sl.querySelector(".sl-tile");
-    const look = [[1, 1, 0], [.55, .62, .6], [.28, .5, 1], [.1, .44, 1.4]];
-    let idx = 0, prev = items.map(() => 0), hold = false;
-    const place = () => {
-      items.forEach((el, i) => {
-        let d = ((i - idx) % n + n) % n; if (d > n / 2) d -= n;
-        const k = look[Math.min(Math.abs(d), 3)];
-        el.classList.toggle("jump", Math.abs(d - prev[i]) > 2);
-        el.style.setProperty("--d", d); el.style.setProperty("--o", Math.abs(d) > 3 ? 0 : k[0]);
-        el.style.setProperty("--s", k[1]); el.style.setProperty("--b", k[2] + "px");
-        el.classList.toggle("on", d === 0); prev[i] = d;
+  /* ---------- brands: showreel-style stage. Letters burst out of the WECHEE dot, hold, fold back into it, the dot hops to the next brand. Everything is a pure function of time. ---------- */
+  const rs = document.querySelector(".reel-stage");
+  if (rs) {
+    const names = [...document.querySelectorAll(".rs-list li")].map(li => li.textContent.trim());
+    const listEls = [...document.querySelectorAll(".rs-list li")];
+    const word = rs.querySelector(".rs-word"), dot = rs.querySelector(".rs-dot"), line = rs.querySelector(".rs-line"), count = rs.querySelector(".rs-count");
+    const BEAT = 0.5, CYC = 4 * BEAT, N = names.length;
+    const eo = x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x), ei = x => x <= 0 ? 0 : Math.pow(2, 10 * x - 10);
+    const cl = x => Math.max(0, Math.min(1, x));
+    let cur = -2, layout = [], visible = true, t0 = performance.now(), paused = 0, pauseAt = 0;
+
+    function measure(i) {
+      const W = rs.clientWidth, D = parseFloat(getComputedStyle(dot).width);
+      word.style.fontSize = "";
+      word.innerHTML = [...names[i]].map(ch => `<span>${ch === " " ? "&nbsp;" : ch}</span>`).join("");
+      let base = parseFloat(getComputedStyle(word).fontSize), ww = word.scrollWidth;
+      const maxW = W * 0.82 - D * 2;
+      if (ww > maxW) { word.style.fontSize = (base * maxW / ww) + "px"; ww = word.scrollWidth; }
+      const gap = D * 0.6, total = ww + gap + D, x0 = (W - total) / 2;
+      const wh = word.offsetHeight, top = (rs.clientHeight - wh) / 2 - wh * 0.06;
+      word.style.left = x0 + "px"; word.style.top = top + "px";
+      const spans = [...word.children], dotX = x0 + ww + gap + D / 2;
+      const probe = document.createElement("i");
+      probe.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
+      word.appendChild(probe); const bl = probe.offsetTop; probe.remove();
+      return { spans, x0, ww, dotX, rel: spans.map(s => dotX - (x0 + s.offsetLeft + s.offsetWidth / 2)), base: top + bl };
+    }
+    function frame(now) {
+      if (!visible) { requestAnimationFrame(frame); return; }
+      const T = Math.max(0, (now - t0) / 1000) % (N * CYC), i = Math.floor(T / CYC), u = T - i * CYC;
+      if (i !== cur) {
+        layout[i] = measure(i); layout[(i + N - 1) % N] = layout[(i + N - 1) % N] || null; cur = i;
+        count.textContent = String(i + 1).padStart(2, "0") + " / " + String(N).padStart(2, "0");
+        listEls.forEach((li, k) => li.classList.toggle("on", k === i));
+      }
+      const L = layout[i], odd = i % 2 === 1;
+      const D = dot.offsetWidth, dotY = L.base - D;
+      // letters: enter (0 - 0.7s), hold with creep, exit into the dot (1.45 - 1.75s)
+      const n = L.spans.length;
+      L.spans.forEach((s, j) => {
+        const near = (n - 1 - j) / Math.max(1, n - 1);           // 0 = next to the dot
+        const pIn = eo(cl((u - 0.08 - near * 0.22) / 0.55));
+        const pOut = ei(cl((u - 1.45 - (1 - near) * 0.1) / 0.3));
+        let tx, ty = 0, sx, op;
+        if (odd) { ty = (1 - pIn) * 110; tx = 0; sx = 1; op = cl(pIn * 1.4); }
+        else { tx = L.rel[j] * (1 - pIn); sx = 0.08 + 0.92 * pIn; op = cl(pIn * 2); }
+        tx += L.rel[j] * pOut; sx *= (1 - 0.92 * pOut); op *= (1 - pOut);
+        const creep = 1 + 0.02 * cl((u - 0.6) / 0.9);
+        s.style.transform = `translate(${tx}px, ${ty}%) scaleX(${sx}) scale(${creep})`;
+        s.style.opacity = op;
       });
-      ini.textContent = items[idx].textContent.trim()[0];
-      tile.classList.remove("tick"); void tile.offsetWidth; tile.classList.add("tick");
-    };
-    place();
-    if (!reduce) setInterval(() => { if (!hold && !document.hidden) { idx = (idx + 1) % n; place(); } }, 1500);
-    sl.addEventListener("mouseenter", () => hold = true);
-    sl.addEventListener("mouseleave", () => hold = false);
+      word.style.clipPath = odd ? `inset(-20% -5% 0 -5%)` : "none";
+      // underline draws from the dot back across the word on beat 2, retracts on beat 4
+      const lIn = eo(cl((u - 0.5) / 0.45)), lOut = ei(cl((u - 1.4) / 0.3));
+      const lw = L.ww * lIn * (1 - lOut);
+      line.style.width = lw + "px"; line.style.left = (L.x0 + L.ww - lw) + "px"; line.style.top = (L.base + D * 0.45) + "px";
+      // dot: squash on landing, then hop to the next brand's spot
+      const nxt = (i + 1) % N;
+      if (u > 1.6 && !layout[nxt]) { /* next layout measured lazily below */ }
+      let x = L.dotX, y = 0, sxD = 1, syD = 1;
+      const land = cl(u / 0.18); if (u < 0.18) { sxD = 1 + 0.35 * (1 - eo(land)); syD = 1 - 0.3 * (1 - eo(land)); }
+      if (u > 1.7) {
+        const p = cl((u - 1.7) / 0.3), nx = rs._next ?? L.dotX;
+        x = L.dotX + (nx - L.dotX) * (0.5 - Math.cos(Math.PI * p) / 2);
+        y = -Math.sin(Math.PI * p) * Math.min(90, rs.clientHeight * 0.3);
+        sxD = 0.86; syD = 1.18;
+      } else if (u > 1.55 && rs._for !== nxt) {
+        const keep = word.innerHTML, ks = word.style.cssText;
+        rs._next = measure(nxt).dotX; rs._for = nxt;
+        word.innerHTML = keep; word.style.cssText = ks; layout[i].spans = [...word.children];
+      }
+      dot.style.transform = `translate(${x - D / 2}px, ${dotY + y}px) scale(${sxD}, ${syD})`;
+      requestAnimationFrame(frame);
+    }
+    if (reduce) {
+      rs.classList.add("static");
+    } else {
+      new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting && !visible) t0 += performance.now() - pauseAt;
+        if (!e.isIntersecting && visible) pauseAt = performance.now();
+        visible = e.isIntersecting;
+      })).observe(rs);
+      window.addEventListener("resize", () => { cur = -2; rs._for = -1; });
+      requestAnimationFrame(frame);
+    }
   }
+
+  /* ---------- Istmoon detail: motion on open, collab videos, protected images ---------- */
+  const animIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); animIO.unobserve(e.target); } }), { threshold: .2 });
+  document.querySelectorAll("[data-case]").forEach(tile => tile.addEventListener("click", () => {
+    const m = document.querySelector(`[data-modal="${tile.dataset.case}"]`);
+    if (!m) return;
+    m.querySelectorAll(".anim").forEach(el => { el.classList.remove("in"); animIO.observe(el); });
+    m.querySelectorAll(".collab video").forEach(v => { v.preload = "auto"; v.play().catch(() => {}); });
+  }));
+  document.querySelectorAll(".collab-v").forEach(b => b.addEventListener("click", () => {
+    box.querySelector(".lb-media").innerHTML = `<video src="${b.dataset.src}" poster="${b.dataset.poster}" controls autoplay playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture></video>`;
+    box.querySelector(".lb-cap").textContent = "";
+    box.classList.remove("wide"); box.classList.add("open");
+  }));
+  document.querySelectorAll(".cover, .dphone, .badges-strip").forEach(f => f.addEventListener("click", () => {
+    const src = f.querySelector("img").getAttribute("src");
+    box.querySelector(".lb-media").innerHTML = `<img src="${src}" alt="" draggable="false">`;
+    box.querySelector(".lb-cap").textContent = "";
+    box.classList.toggle("wide", f.classList.contains("badges-strip")); box.classList.add("open");
+  }));
+  const guarded = ".case-modal, .lightbox, .ring-stage, .case-tile, .cover-wall, .deck";
+  document.addEventListener("contextmenu", e => { if (e.target.closest(guarded) && e.target.matches("img, video, figure, .lb-media, .lb-media *")) e.preventDefault(); });
+  document.addEventListener("dragstart", e => { if (e.target.closest(guarded)) e.preventDefault(); });
 
   document.addEventListener("wechee:lang", () => { renderChips(); build(); });
   window.addEventListener("resize", () => build());
