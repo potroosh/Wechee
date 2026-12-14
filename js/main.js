@@ -18,6 +18,7 @@
     document.querySelectorAll(".lang-btn").forEach(b => (b.textContent = l === "fa" ? "EN" : "FA"));
     try { localStorage.setItem("wechee-lang", l); } catch (e) {}
     lang = l;
+    document.dispatchEvent(new Event("wechee:lang"));
   }
 
   document.querySelectorAll("[data-wa]").forEach(a => {
@@ -45,19 +46,20 @@
   /* stats count-up: on first view and on every hover */
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function countUp(b) {
-    const target = +b.dataset.count, suf = b.dataset.suffix || "";
-    if (reduce || !target) { b.textContent = target + suf; return; }
+    const target = +b.dataset.count, suf = b.dataset.suffix || "", pre = b.dataset.prefix || "", dec = +(b.dataset.dec || 0);
+    const fmt = v => pre + (dec ? v.toFixed(dec) : Math.round(v).toLocaleString("en-US")) + suf;
+    if (reduce || !target) { b.textContent = fmt(target); return; }
     if (b._raf) cancelAnimationFrame(b._raf);
-    const t0 = performance.now(), dur = 900;
+    const t0 = performance.now(), dur = 1100;
     const step = now => {
       const p = Math.min((now - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
-      b.textContent = Math.round(target * e) + suf;
+      b.textContent = fmt(target * e);
       if (p < 1) b._raf = requestAnimationFrame(step);
     };
     b._raf = requestAnimationFrame(step);
   }
   const nums = document.querySelectorAll("[data-count]");
-  nums.forEach(b => b.closest(".stat").addEventListener("mouseenter", () => countUp(b)));
+  nums.forEach(b => { const s = b.closest(".stat, .metric"); if (s) s.addEventListener("mouseenter", () => countUp(b)); });
   if ("IntersectionObserver" in window) {
     const so = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { countUp(e.target); so.unobserve(e.target); }
