@@ -65,12 +65,12 @@
     nums.forEach(b => so.observe(b));
   }
 
-  /* logo motion: plays on hover (once on load for touch screens) */
+  /* logo motion (dot hops, C blinks): plays on hover (once on load for touch screens) */
   const lg = document.querySelector(".logo-anim");
   if (lg && !reduce) {
-    const pill = lg.querySelector(".pill");
+    const lid = lg.querySelector(".c-lid");
     const play = () => { if (!lg.classList.contains("play")) lg.classList.add("play"); };
-    pill.addEventListener("animationend", e => { if (e.animationName === "lmPill") lg.classList.remove("play"); });
+    lid.addEventListener("animationend", e => { if (e.animationName === "lmBlink") lg.classList.remove("play"); });
     lg.addEventListener("mouseenter", play);
     lg.addEventListener("focus", play);
     if (window.matchMedia && !matchMedia("(hover: hover)").matches) setTimeout(play, 700);
