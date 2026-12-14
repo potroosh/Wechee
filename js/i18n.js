@@ -194,7 +194,7 @@ window.I18N = {
     "mo.v1": "هر کسب‌وکار یا برند شخصی پیامی دارد که باید در چند ثانیه دیده و فهمیده شود.",
     "mo.v2": "با توجه به نیاز هر کسب‌وکار یا برند شخصی، موشن‌گرافیک‌های خلاقانه از صفر تا صد طراحی و اجرا شده‌اند.",
     "mo.v3": "سناریو، طراحی و صداگذاری، همه در یک تیم.",
-    "mo.v4": "موشن‌هایی مثل «نقشه راه برندینگ»، «پیش‌نمایش طابو» و «آپدیت ریلز با روایت».",
+    "mo.v4": "موشن‌هایی مثل «نقشه راه برندینگ»، «نکات سند ملک در ترکیه» و «ساخت ریلز با روایت».",
     "mo.more": "مشاهده موشن‌ها",
     "photo.ph": "عکس شما اینجا قرار می‌گیرد"
   },
@@ -389,7 +389,7 @@ window.I18N = {
     "mo.v1": "Every business or personal brand has a message that needs to be seen and understood in seconds.",
     "mo.v2": "Creative motion graphics designed and produced end to end, tailored to each business or personal brand.",
     "mo.v3": "Script, design and sound design, all in one team.",
-    "mo.v4": "Pieces such as Branding roadmap, Tapu preview and Narrated reel update.",
+    "mo.v4": "Pieces such as Branding roadmap, Property title deed tips in Türkiye and Narrated reel making.",
     "mo.more": "See the motion work",
     "photo.ph": "Your photo goes here"
   }
