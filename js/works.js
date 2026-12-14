@@ -93,12 +93,29 @@
     document.body.style.overflow = "hidden";
   }
   function close() {
-    box.classList.remove("open");
+    box.classList.remove("open", "wide");
     box.querySelector(".lb-media").innerHTML = "";
-    document.body.style.overflow = "";
+    if (!document.querySelector(".case-modal.open")) document.body.style.overflow = "";
   }
   box.addEventListener("click", e => { if (e.target === box || e.target.closest(".lb-close")) close(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+
+  /* project cards -> detail modal; screenshots -> lightbox */
+  document.querySelectorAll("[data-case]").forEach(tile => tile.addEventListener("click", () => {
+    const m = document.querySelector(`[data-modal="${tile.dataset.case}"]`);
+    if (!m) return;
+    m.classList.add("open"); m.scrollTop = 0; document.body.style.overflow = "hidden";
+  }));
+  document.querySelectorAll(".case-modal").forEach(m => m.addEventListener("click", e => {
+    if (e.target === m || e.target.closest(".cm-close")) { m.classList.remove("open"); document.body.style.overflow = ""; }
+    const shot = e.target.closest(".shot img");
+    if (shot) {
+      box.querySelector(".lb-media").innerHTML = `<img src="${shot.getAttribute("src")}" alt="">`;
+      box.querySelector(".lb-cap").textContent = "";
+      box.classList.add("open", "wide");
+    }
+  }));
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !box.classList.contains("open")) document.querySelectorAll(".case-modal.open").forEach(m => { m.classList.remove("open"); document.body.style.overflow = ""; }); });
 
   document.addEventListener("wechee:lang", () => { renderChips(); build(); });
   window.addEventListener("resize", () => build());

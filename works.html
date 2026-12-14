@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=1fc37115">
+<link rel="stylesheet" href="css/style.css?v=1e9a6b40">
 </head>
 <body>
 <header class="header">
@@ -53,69 +53,59 @@
   <p class="ring-hint" data-i18n="works.hint"></p>
 </section>
 
-<section class="case">
+<section class="cases">
   <div class="container">
     <div class="section-head reveal">
-      <div><span class="section-label dotted"><span class="dot"></span><span data-i18n="case.label"></span></span><h2 class="big" data-i18n="case.title"></h2></div>
-      <p data-i18n="case.intro"></p>
+      <div><span class="section-label dotted"><span class="dot"></span><span data-i18n="cases.label"></span></span><h2 class="big" data-i18n="cases.title"></h2></div>
+      <p data-i18n="cases.text"></p>
     </div>
-
-    <ol class="case-steps reveal">
-      <li><span class="k" data-i18n="proj.k1"></span><span class="v" data-i18n="case.s1"></span></li>
-      <li><span class="k" data-i18n="proj.k2"></span><span class="v" data-i18n="case.s2"></span></li>
-      <li><span class="k" data-i18n="proj.k3"></span><span class="v" data-i18n="case.s3"></span></li>
-    </ol>
-
-    <div class="case-grid">
-      <article class="case-card reveal">
-        <span class="case-tag" data-i18n="case.org.tag"></span>
-        <h3 data-i18n="case.org.title"></h3>
-        <span class="case-who">Parisa Otroosh · <span data-i18n="case.org.period"></span></span>
-        <div class="metrics">
-          <div class="metric"><b data-count="3.8" data-dec="1" data-suffix="M" data-prefix="">3.8M</b><span data-i18n="case.m.reach"></span></div>
-          <div class="metric"><b data-count="3365" data-dec="0" data-suffix="%" data-prefix="+">+3,365%</b><span data-i18n="case.m.growth"></span></div>
-          <div class="metric"><b data-count="160" data-dec="0" data-suffix="K+" data-prefix="">160K+</b><span data-i18n="case.m.inter"></span></div>
-          <div class="metric"><b data-count="384" data-dec="0" data-suffix="h" data-prefix="">384h</b><span data-i18n="case.m.watch"></span></div>
-        </div>
-        <p class="case-src" data-i18n="case.org.src"></p>
-      </article>
-
-      <article class="case-card reveal">
-        <span class="case-tag" data-i18n="case.ads.tag"></span>
-        <h3 data-i18n="case.ads.title"></h3>
-        <span class="case-who">Omid Pourshadi · <span data-i18n="case.ads.period"></span></span>
-        <div class="ads-wrap">
-          <div class="phone" dir="rtl" lang="fa">
-            <div class="ad">
-              <p class="ad-title">خرید ملک در دبی نقدی و اقساطی | اقامت امارات دردبی با خرید ملک | بهترین سرمایه گذاری در دبی</p>
-              <p class="ad-url"><span class="ad-badge">Ad</span> www.istmoon.org</p>
-              <p class="ad-desc">بهترین و خوش قیمت ترین املاک دبی را از ما بخواهید، از شیک ترین تا مناسب ترین املاک در دبی. ایستمون در تمام مراحل خرید ملک در دبی و گرفتن اقامت دبی در کنار شماست.</p>
-              <ul class="ad-links"><li>خرید ملک در ترکیه</li><li>املاک ویژه ما</li><li>سرمایه گذاری در ترکیه</li><li>دریافت پاسپورت ترکیه</li></ul>
-            </div>
-          </div>
-          <div class="metrics">
-            <div class="metric"><b data-count="2560" data-dec="0" data-suffix="" data-prefix="">2,560</b><span data-i18n="case.m.clicks"></span></div>
-            <div class="metric"><b data-count="5910" data-dec="0" data-suffix="" data-prefix="">5,910</b><span data-i18n="case.m.impr"></span></div>
-            <div class="metric"><b data-count="43.36" data-dec="2" data-suffix="%" data-prefix="">43.36%</b><span data-i18n="case.m.ctr"></span></div>
-            <div class="metric"><b data-count="6.69" data-dec="2" data-suffix="" data-prefix="₺">₺6.69</b><span data-i18n="case.m.cpc"></span></div>
-          </div>
-        </div>
-        <div class="ctr-bars">
-          <span class="ctr-title" data-i18n="case.ctr.title"></span>
-          <div class="bar"><span class="bl" data-i18n="case.p1"></span><span class="bt"><i style="--v:40.33"></i></span><b>40.33%</b></div>
-          <div class="bar"><span class="bl" data-i18n="case.p2"></span><span class="bt"><i style="--v:43.36"></i></span><b>43.36%</b></div>
-          <div class="bar hi"><span class="bl" data-i18n="case.p3"></span><span class="bt"><i style="--v:52.67"></i></span><b>52.67%</b></div>
-          <span class="case-src" data-i18n="case.ads.src"></span>
-        </div>
-      </article>
+    <div class="case-cards">
+      <button type="button" class="case-tile reveal" data-case="istmoon">
+        <span class="tile-art">
+          <img class="s1" src="assets/cases/istmoon-overview.jpg" alt="" loading="lazy">
+          <img class="s2" src="assets/cases/istmoon-ad-1.jpg" alt="" loading="lazy">
+          <img class="s3" src="assets/cases/istmoon-ad-2.jpg" alt="" loading="lazy">
+          <span class="half"></span>
+        </span>
+        <span class="tile-body">
+          <span class="tile-tags"><i>Google Ads</i><i data-i18n="cases.tag.search"></i><i data-i18n="cases.tag.content"></i></span>
+          <span class="tile-name">Istmoon</span>
+          <span class="tile-desc" data-i18n="case.intro"></span>
+          <span class="tile-cta"><span data-i18n="cases.more"></span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+      </button>
     </div>
   </div>
 </section>
 
+<div class="case-modal" role="dialog" aria-modal="true" data-modal="istmoon">
+  <div class="cm-inner">
+    <button class="lb-close cm-close" type="button" aria-label="Close">&times;</button>
+    <span class="case-tag">Google Ads · <span data-i18n="cases.tag.search"></span> · <span data-i18n="cases.tag.content"></span></span>
+    <h3 class="cm-title">Istmoon</h3>
+    <p class="cm-intro" data-i18n="case.intro"></p>
+    <ol class="case-steps">
+      <li><span class="k" data-i18n="proj.k1"></span><span class="v" data-i18n="case.s1"></span></li>
+      <li><span class="k" data-i18n="proj.k2"></span><span class="v" data-i18n="case.s2"></span></li>
+      <li><span class="k" data-i18n="proj.k3"></span><span class="v" data-i18n="case.s3"></span></li>
+    </ol>
+    <span class="ctr-title" data-i18n="cases.shots"></span>
+    <div class="shots">
+      <figure class="shot wide"><span class="shot-bar"><i></i><i></i><i></i></span><img src="assets/cases/istmoon-overview.jpg" alt="Google Ads overview"></figure>
+      <figure class="shot"><span class="shot-bar"><i></i><i></i><i></i></span><img src="assets/cases/istmoon-ad-1.jpg" alt="Google Ads ad performance"></figure>
+      <figure class="shot"><span class="shot-bar"><i></i><i></i><i></i></span><img src="assets/cases/istmoon-ad-2.jpg" alt="Google Ads ad performance"></figure>
+    </div>
+    <p class="case-src" data-i18n="cases.zoom"></p>
+  </div>
+</div>
+
 <section class="brands-sec" style="padding-top:0">
   <div class="container">
     <span class="section-label dotted"><span class="dot"></span><span data-i18n="brands.label"></span></span>
-    <ul class="brands reveal"><li>Istmoon</li><li>FORFX</li><li>Opofinance</li><li>NOVA Advertising</li><li>Herbalnic</li><li>Amber AI</li></ul>
+  </div>
+  <div class="brand-rows reveal" aria-label="Brands">
+    <div class="brand-row"><div class="brand-track"><span class="brand"><span class="dot"></span>Istmoon</span><span class="brand"><span class="dot"></span>FORFX</span><span class="brand"><span class="dot"></span>Opofinance</span><span class="brand"><span class="dot"></span>NOVA Advertising</span><span class="brand"><span class="dot"></span>Herbalnic</span><span class="brand"><span class="dot"></span>Istmoon</span><span class="brand"><span class="dot"></span>FORFX</span><span class="brand"><span class="dot"></span>Opofinance</span><span class="brand"><span class="dot"></span>NOVA Advertising</span><span class="brand"><span class="dot"></span>Herbalnic</span><span class="brand"><span class="dot"></span>Istmoon</span><span class="brand"><span class="dot"></span>FORFX</span><span class="brand"><span class="dot"></span>Opofinance</span><span class="brand"><span class="dot"></span>NOVA Advertising</span><span class="brand"><span class="dot"></span>Herbalnic</span><span class="brand"><span class="dot"></span>Istmoon</span><span class="brand"><span class="dot"></span>FORFX</span><span class="brand"><span class="dot"></span>Opofinance</span><span class="brand"><span class="dot"></span>NOVA Advertising</span><span class="brand"><span class="dot"></span>Herbalnic</span></div></div>
+    <div class="brand-row rev"><div class="brand-track"><span class="brand"><span class="dot"></span>Amber AI</span><span class="brand"><span class="dot"></span>DeevArtGallery</span><span class="brand"><span class="dot"></span>Eastcool</span><span class="brand"><span class="dot"></span>Azki</span><span class="brand"><span class="dot"></span>Ezaam Automotive Parts</span><span class="brand"><span class="dot"></span>Amber AI</span><span class="brand"><span class="dot"></span>DeevArtGallery</span><span class="brand"><span class="dot"></span>Eastcool</span><span class="brand"><span class="dot"></span>Azki</span><span class="brand"><span class="dot"></span>Ezaam Automotive Parts</span><span class="brand"><span class="dot"></span>Amber AI</span><span class="brand"><span class="dot"></span>DeevArtGallery</span><span class="brand"><span class="dot"></span>Eastcool</span><span class="brand"><span class="dot"></span>Azki</span><span class="brand"><span class="dot"></span>Ezaam Automotive Parts</span><span class="brand"><span class="dot"></span>Amber AI</span><span class="brand"><span class="dot"></span>DeevArtGallery</span><span class="brand"><span class="dot"></span>Eastcool</span><span class="brand"><span class="dot"></span>Azki</span><span class="brand"><span class="dot"></span>Ezaam Automotive Parts</span></div></div>
   </div>
 </section>
 <section>
@@ -153,8 +143,8 @@
   </div>
 </footer>
 <a class="wa-float" data-wa href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.43 9.43 0 0 1-1.44-5.03c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.89.99 6.67 2.77a9.37 9.37 0 0 1 2.76 6.68c0 5.2-4.24 9.44-9.45 9.44m8.04-17.48A11.3 11.3 0 0 0 12.05.7C5.78.7.68 5.8.68 12.06c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.33 11.33 0 0 0 5.37 1.37h.01c6.26 0 11.36-5.1 11.37-11.36 0-3.04-1.18-5.89-3.33-8.04"/></svg></a>
-<script src="js/i18n.js?v=b8e8a288"></script>
+<script src="js/i18n.js?v=815fdcd4"></script>
 <script src="js/main.js?v=14807aa4"></script>
-<script src="js/works.js?v=9a80bc19"></script>
+<script src="js/works.js?v=dd57cd74"></script>
 </body>
 </html>

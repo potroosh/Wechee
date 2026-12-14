@@ -149,7 +149,15 @@ window.I18N = {
     "case.p1": "۱ تا ۲۶ جولای",
     "case.p2": "۲۳ جولای تا ۸ آگوست",
     "case.p3": "۲۹ جولای",
-    "brands.label": "برندهایی که با آن‌ها کار کرده‌ایم",
+    "brands.label": "برندهایی که با آن‌ها همکاری داشته‌ایم",
+    "cases.label": "پروژه‌ها",
+    "cases.title": "پشت هر نتیجه، یک <span class='accent'>پروژه واقعی</span>",
+    "cases.text": "روی هر پروژه بزنید تا مسیر کار و داشبوردهای واقعی آن را ببینید.",
+    "cases.tag.search": "کمپین جست‌وجو",
+    "cases.tag.content": "محتوای اینستاگرام",
+    "cases.more": "مشاهده جزئیات پروژه",
+    "cases.shots": "اسکرین‌شات‌های داشبورد Google Ads",
+    "cases.zoom": "روی هر تصویر بزنید تا بزرگ شود.",
     "photo.ph": "عکس شما اینجا قرار می‌گیرد"
   },
 
@@ -298,7 +306,15 @@ window.I18N = {
     "case.p1": "Jul 1 – 26",
     "case.p2": "Jul 23 – Aug 8",
     "case.p3": "Jul 29",
-    "brands.label": "Brands we've worked with",
+    "brands.label": "Brands we've collaborated with",
+    "cases.label": "Projects",
+    "cases.title": "Behind every result, a <span class='accent'>real project</span>",
+    "cases.text": "Open any project to see how it was done and its real dashboards.",
+    "cases.tag.search": "Search campaign",
+    "cases.tag.content": "Instagram content",
+    "cases.more": "View project details",
+    "cases.shots": "Google Ads dashboard screenshots",
+    "cases.zoom": "Tap any image to enlarge it.",
     "photo.ph": "Your photo goes here"
   }
 };
