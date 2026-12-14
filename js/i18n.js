@@ -125,7 +125,7 @@ window.I18N = {
     "works.hint": "حلقه را بکشید تا بچرخد و روی هر کار بزنید تا بزرگ شود",
     "case.label": "پرونده پروژه",
     "case.title": "Istmoon: رشد ارگانیک و <span class='accent'>تبلیغات گوگل</span>",
-    "case.intro": "برند شخصی یک مشاور سرمایه‌گذاری و خرید ملک در دبی و ترکیه؛ یک برند، دو مسیر رشد که کنار هم کار کردند.",
+    "case.intro": "برند شخصی یک مشاور سرمایه‌گذاری و خرید ملک در دبی و ترکیه. برای Istmoon هم محتوای اینستاگرام ساختیم و هم کمپین گوگل اجرا کردیم.",
     "case.s1": "جذب خریدار برای ملک و اقامت در دبی و ترکیه، هم از اینستاگرام و هم از جست‌وجوی گوگل.",
     "case.s2": "محتوای ارگانیک برای ساختن اعتماد به برند شخصی، و کمپین جست‌وجو برای کسانی که همین حالا دنبال خرید ملک هستند.",
     "case.s3": "سناریو و ریلزهای پربازدید در اینستاگرام؛ کمپین سرچ گوگل با متن آگهی هم‌راستا با جست‌وجوی مخاطب و سایت‌لینک‌های هدفمند.",
@@ -158,6 +158,14 @@ window.I18N = {
     "cases.more": "مشاهده جزئیات پروژه",
     "cases.shots": "اسکرین‌شات‌های داشبورد Google Ads",
     "cases.zoom": "روی هر تصویر بزنید تا بزرگ شود.",
+    "cases.tag.viral": "ریلز وایرال",
+    "cases.reels": "ریلزهای وایرال",
+    "cases.views": "بازدید",
+    "cases.watch": "دیدن ریلز در اینستاگرام",
+    "cases.ig": "آمار اینستاگرام در ۳۰ روز",
+    "cases.likes": "لایک",
+    "cases.shares": "اشتراک‌گذاری",
+    "cases.saves": "ذخیره",
     "photo.ph": "عکس شما اینجا قرار می‌گیرد"
   },
 
@@ -282,7 +290,7 @@ window.I18N = {
     "works.hint": "Drag the ring to spin it, tap any piece to open it",
     "case.label": "Case study",
     "case.title": "Istmoon: organic growth and <span class='accent'>Google Ads</span>",
-    "case.intro": "The personal brand of a property investment advisor in Dubai and Turkey: one brand, two growth paths working together.",
+    "case.intro": "The personal brand of a property investment advisor in Dubai and Turkey. For Istmoon we created Instagram content and ran Google campaigns.",
     "case.s1": "Attract buyers for property and residency in Dubai and Turkey, from both Instagram and Google Search.",
     "case.s2": "Organic content to build trust in the personal brand, and a search campaign for people looking to buy property right now.",
     "case.s3": "Scripts and high-reach Reels on Instagram; a Google Search campaign with ad copy matched to search intent and targeted sitelinks.",
@@ -315,6 +323,14 @@ window.I18N = {
     "cases.more": "View project details",
     "cases.shots": "Google Ads dashboard screenshots",
     "cases.zoom": "Tap any image to enlarge it.",
+    "cases.tag.viral": "Viral Reels",
+    "cases.reels": "Viral Reels",
+    "cases.views": "views",
+    "cases.watch": "Watch the Reel on Instagram",
+    "cases.ig": "Instagram insights, 30 days",
+    "cases.likes": "likes",
+    "cases.shares": "shares",
+    "cases.saves": "saves",
     "photo.ph": "Your photo goes here"
   }
 };

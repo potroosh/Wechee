@@ -607,3 +607,23 @@ html[dir="rtl"] .cm-title{text-align:right}
   .shots{grid-template-columns:1fr}
   .brand{font-size:1rem;padding:11px 20px}
 }
+
+/* Istmoon modal: reels, Instagram insights */
+.tile-art .s2{width:24%;right:8%;top:16%;transform:rotate(5deg)}
+.tile-art .s3{width:22%;left:10%;top:38%;bottom:auto;transform:rotate(-4deg)}
+.cm-sec{margin-bottom:38px}
+.reels{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:16px;margin:14px 0 18px}
+.reel{position:relative;margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);transition:transform .35s,border-color .35s}
+.reel:hover{transform:translateY(-4px);border-color:var(--orange)}
+.reel img{display:block;width:100%;aspect-ratio:9/13;object-fit:cover}
+.views{position:absolute;top:12px;inset-inline-start:12px;background:var(--orange);color:#0B0B0B;font-family:var(--font-en);font-weight:800;font-size:.85rem;padding:5px 12px;border-radius:999px;direction:ltr}
+html[dir="rtl"] .views{direction:rtl}
+.ig-link svg{width:18px;height:18px}
+html[dir="rtl"] .ig-link svg{transform:scaleX(-1)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px}
+.chip-stat{display:flex;align-items:baseline;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+.chip-stat b{font-family:var(--font-display-en);color:var(--orange);font-size:1.05rem;direction:ltr}
+.chip-stat i{font-style:normal;color:var(--muted);font-size:.85rem}
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.phone-shot{border-radius:22px;border:6px solid #1c1c1c;box-shadow:0 0 0 1px var(--line)}
+@media (max-width:760px){.phones{grid-template-columns:repeat(2,minmax(0,1fr))}.reels{grid-template-columns:repeat(2,minmax(0,1fr))}}
