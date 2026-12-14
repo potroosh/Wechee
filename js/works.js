@@ -60,7 +60,7 @@
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const lang = () => document.documentElement.lang === "en" ? "en" : "fa";
 
-  let cat = "all", cards = [], rot = 0, vel = reduce ? 0 : -0.06, step = 30, dragging = false, lastX = 0, moved = 0;
+  let cat = (location.hash === "#motion") ? "motion" : "all", cards = [], rot = 0, vel = reduce ? 0 : -0.06, step = 30, dragging = false, lastX = 0, moved = 0;
 
   function build() {
     const list = WORKS.filter(w => cat === "all" || w.cat === cat);
@@ -267,6 +267,7 @@
   document.addEventListener("contextmenu", e => { if (e.target.closest(guarded) && e.target.matches("img, video, figure, .lb-media, .lb-media *")) e.preventDefault(); });
   document.addEventListener("dragstart", e => { if (e.target.closest(guarded)) e.preventDefault(); });
 
+  if (location.hash === "#motion") setTimeout(() => document.getElementById("works-ring").scrollIntoView({ behavior: "smooth", block: "center" }), 300);
   /* works.html#istmoon opens the Istmoon project */
   if (location.hash === "#istmoon") { const tile = document.querySelector('[data-case="istmoon"]'); if (tile) setTimeout(() => tile.click(), 300); }
 
