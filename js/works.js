@@ -1,17 +1,55 @@
 /* WECHEE Works: 3D reel ring + lightbox. Add new works to WORKS below. */
 (function () {
   const WORKS = [
-    { type: "video", src: "assets/works/v5870.mp4", poster: "assets/works/v5870.jpg", cat: "ai",
-      fa: "ریلز بیوتی با ترنزیشن", en: "Beauty reel with transitions" },
-    { type: "video", src: "assets/works/fun-reel.mp4", poster: "assets/works/fun-reel.jpg", cat: "reels",
-      fa: "اسکچ طنز برای تریدرها", en: "Comedy sketch for traders" },
-    { type: "video", src: "assets/works/v1003.mp4", poster: "assets/works/v1003.jpg", cat: "reels",
-      fa: "چالش تعاملی ریلز", en: "Interactive Reel challenge" }
-  ];
+    { cat: "amber", id: "kiz-kulesi-with-animation", fa: "Amber در کیز کولسی", en: "Amber at Kız Kulesi" },
+    { cat: "ai", id: "ai-mother", fa: "مادر", en: "Mother" },
+    { cat: "motion", id: "branding-roadmap-motion", fa: "نقشه راه برندینگ", en: "Branding roadmap" },
+    { cat: "scripts", id: "core-2", fa: "زندگی تریدر: خانواده · FORFX", en: "Trader Life: the family · FORFX" },
+    { cat: "camp", id: "itn-tv", fa: "تیزر تلویزیونی Istmoon", en: "Istmoon TV commercial", wide: true },
+    { cat: "amber", id: "post-1", fa: "Amber در هواپیما", en: "Amber on the plane" },
+    { cat: "ai", id: "ai-nature", fa: "به دل طبیعت", en: "Into the wild" },
+    { cat: "motion", id: "tapu-preview", fa: "پیش‌نمایش طابو", en: "Tapu preview" },
+    { cat: "scripts", id: "traders-personality", fa: "تست شخصیت تریدر", en: "Trader’s personality test" },
+    { cat: "ai", id: "new-year-ai", fa: "کمپین سال نو · FORFX", en: "New Year campaign · FORFX" },
+    { cat: "amber", id: "post-2", fa: "بوم‌باکس", en: "The boombox" },
+    { cat: "ai", id: "ai-bazaar", fa: "بازار", en: "The bazaar" },
+    { cat: "motion", id: "reel-update-narration", fa: "آپدیت ریلز با روایت", en: "Narrated reel update" },
+    { cat: "scripts", id: "trade-core-1", fa: "زندگی تریدر: Core · FORFX", en: "Trader Life: Core · FORFX" },
+    { cat: "camp", id: "hello-2026-1", fa: "سلام ۲۰۲۶", en: "Hello 2026" },
+    { cat: "amber", id: "post-4", fa: "کفش‌های نارنجی", en: "Orange heels" },
+    { cat: "ai", id: "ai-billboard", fa: "بیلبورد", en: "Billboard" },
+    { cat: "scripts", id: "3-sec-answers", fa: "جواب در ۳ ثانیه", en: "Answers in 3 seconds" },
+    { cat: "scripts", id: "pullback-06-insta", fa: "Pullback 06 · Opofinance", en: "Pullback 06 · Opofinance" },
+    { cat: "amber", id: "post-5", fa: "پس‌انداز", en: "Saving money" },
+    { cat: "ai", id: "ai-drive", fa: "رانندگی", en: "The drive" },
+    { cat: "scripts", id: "get-funded", fa: "Get Funded", en: "Get funded" },
+    { cat: "camp", id: "1003", fa: "به پشت سر نگاه نکن", en: "Don’t look back" },
+    { cat: "amber", id: "post-6", fa: "بازدید از مسجد", en: "Mosque visit" },
+    { cat: "ai", id: "ai-swipe", fa: "اسکرول صفحه", en: "Swipe the screen" },
+    { cat: "scripts", id: "get-funded-campaign", fa: "فیلم کمپین Get Funded", en: "Get funded, campaign film" },
+    { cat: "scripts", id: "pullback-07-1-insta", fa: "Pullback 07 · Opofinance", en: "Pullback 07 · Opofinance" },
+    { cat: "amber", id: "post-8", fa: "منظره دریا", en: "Sea view" },
+    { cat: "ai", id: "ai-library", fa: "گفت‌وگوی قفسه کتاب", en: "Bookshelf talk" },
+    { cat: "scripts", id: "transition-day-story-3", fa: "داستان روز ترنزیشن", en: "Transition day story" },
+    { cat: "camp", id: "competition", fa: "مسابقه", en: "Competition" },
+    { cat: "scripts", id: "accounts-1", fa: "حساب‌های Legend", en: "Legend accounts" },
+    { cat: "scripts", id: "pullback-08", fa: "Pullback 08 · Opofinance", en: "Pullback 08 · Opofinance" },
+    { cat: "scripts", id: "choose-one", fa: "یکی را انتخاب کن", en: "Choose one" },
+    { cat: "scripts", id: "beauty-transition", fa: "ریلز بیوتی با ترنزیشن", en: "Beauty reel with transitions" },
+    { cat: "scripts", id: "who-fails-prop-challenges", fa: "چه کسی در چالش پراپ می‌بازد؟", en: "Who fails prop challenges?" },
+    { cat: "scripts", id: "pulback-10-tel", fa: "Pullback 10 · Opofinance", en: "Pullback 10 · Opofinance" },
+    { cat: "scripts", id: "fun-reel", fa: "پیشنهاد چالش رایگان", en: "The free challenge offer" },
+    { cat: "scripts", id: "trading-conspiracy-repair", fa: "توطئه ترید", en: "Trading conspiracy" },
+    { cat: "scripts", id: "big-or-small", fa: "بزرگ یا کوچک؟", en: "Big or small?" },
+    { cat: "scripts", id: "competition-countdown-02", fa: "شمارش معکوس مسابقه", en: "Competition countdown" }
+  ].map(w => ({ ...w, type: "video", src: `assets/works/v/${w.id}.mp4`, pv: `assets/works/pv/${w.id}.mp4`, poster: `assets/works/p/${w.id}.jpg` }));
   const CATS = {
-    all:   { fa: "همه", en: "All" },
-    ai:    { fa: "ویدیو هوش مصنوعی", en: "AI video" },
-    reels: { fa: "ریلز و سناریو", en: "Reels & scripts" }
+    all:     { fa: "همه", en: "All" },
+    amber:   { fa: "Amber · اینفلوئنسر هوش مصنوعی", en: "Amber · AI influencer" },
+    ai:      { fa: "ویدیو هوش مصنوعی", en: "AI video" },
+    motion:  { fa: "موشن‌گرافیک", en: "Motion graphics" },
+    scripts: { fa: "سناریو و ریلز", en: "Scripts & Reels" },
+    camp:    { fa: "کمپین و ترند", en: "Campaigns & trends" }
   };
 
   const stage = document.querySelector(".ring-stage");
@@ -36,7 +74,7 @@
     stage.style.setProperty("--R", R + "px");
     ring.innerHTML = items.map((w, i) => {
       const media = w.type === "video"
-        ? `<video src="${w.src}" poster="${w.poster}" muted loop playsinline preload="none"></video>`
+        ? `<video data-src="${w.pv}" poster="${w.poster}" muted loop playsinline preload="none"></video>`
         : `<img src="${w.src}" alt="" loading="lazy">`;
       return `<button class="card3d" type="button" data-i="${WORKS.indexOf(w)}" style="--a:${i * step}deg;${w.poster ? `background-image:url(${w.poster})` : ""}">
         ${media}<span class="card-cap"><span class="card-cat">${CATS[w.cat][lang()]}</span><span class="card-t">${w[lang()]}</span></span>
@@ -57,11 +95,11 @@
     ring.style.transform = `translateZ(calc(var(--R) * -1)) rotateY(${rot}deg)`;
     cards.forEach((c, i) => {
       let a = ((i * step + rot) % 360 + 540) % 360 - 180;
-      const front = Math.abs(a) < 50;
+      const front = Math.abs(a) < Math.max(step * 2.6, 22);
       c.classList.toggle("front", Math.abs(a) < step / 2);
       const v = c.querySelector("video");
       if (v) {
-        if (front && v.paused) { v.preload = "auto"; v.play().catch(() => {}); }
+        if (front && v.paused) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }
         else if (!front && !v.paused) v.pause();
       }
     });
@@ -89,6 +127,7 @@
       ? `<video src="${w.src}" poster="${w.poster}" controls autoplay playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture></video>`
       : `<img src="${w.src}" alt="" draggable="false">`;
     box.querySelector(".lb-cap").textContent = w[lang()];
+    box.classList.toggle("wide", !!w.wide);
     box.classList.add("open");
     document.body.style.overflow = "hidden";
   }
@@ -211,12 +250,12 @@
     const m = document.querySelector(`[data-modal="${tile.dataset.case}"]`);
     if (!m) return;
     m.querySelectorAll(".anim").forEach(el => { el.classList.remove("in"); animIO.observe(el); });
-    m.querySelectorAll(".collab video").forEach(v => { v.preload = "auto"; v.play().catch(() => {}); });
+    m.querySelectorAll(".collab video, .collab-tv video").forEach(v => { v.preload = "auto"; v.play().catch(() => {}); });
   }));
-  document.querySelectorAll(".collab-v").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".collab-v, .collab-tv").forEach(b => b.addEventListener("click", () => {
     box.querySelector(".lb-media").innerHTML = `<video src="${b.dataset.src}" poster="${b.dataset.poster}" controls autoplay playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture></video>`;
     box.querySelector(".lb-cap").textContent = "";
-    box.classList.remove("wide"); box.classList.add("open");
+    box.classList.toggle("wide", b.classList.contains("collab-tv")); box.classList.add("open");
   }));
   document.querySelectorAll(".cover, .dphone, .badges-strip").forEach(f => f.addEventListener("click", () => {
     const src = f.querySelector("img").getAttribute("src");
@@ -227,6 +266,9 @@
   const guarded = ".case-modal, .lightbox, .ring-stage, .case-tile, .cover-wall, .deck";
   document.addEventListener("contextmenu", e => { if (e.target.closest(guarded) && e.target.matches("img, video, figure, .lb-media, .lb-media *")) e.preventDefault(); });
   document.addEventListener("dragstart", e => { if (e.target.closest(guarded)) e.preventDefault(); });
+
+  /* works.html#istmoon opens the Istmoon project */
+  if (location.hash === "#istmoon") { const tile = document.querySelector('[data-case="istmoon"]'); if (tile) setTimeout(() => tile.click(), 300); }
 
   document.addEventListener("wechee:lang", () => { renderChips(); build(); });
   window.addEventListener("resize", () => build());

@@ -716,3 +716,26 @@ html[dir="rtl"] .ig-link svg{transform:scaleX(-1)}
   .rs-count{right:12px;bottom:10px}
 }
 @media (prefers-reduced-motion:reduce){.cover,.collab-v,.dphone,.chips .chip-stat,.badges-strip{transition:none}}
+
+/* About: real project cards */
+.proj-media{display:block}
+.proj-art .proj-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:brightness(.62) saturate(1.05);transition:filter .6s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.proj:hover .proj-img{filter:brightness(.85)}
+.proj-art .proj-no{z-index:2}
+.proj-art .half{z-index:2}
+.proj-name{font-family:var(--font-display-en);font-weight:800;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.1;margin:10px 0 26px;direction:ltr;text-align:start}
+html[dir="rtl"] .proj-name{text-align:right}
+.proj-body .tile-cta{margin-top:4px}
+.projects img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+/* Istmoon: IG-linked covers, TV commercial */
+.cover.ig{display:block;color:inherit}
+.ig-go{position:absolute;top:10px;inset-inline-end:10px;width:28px;height:28px;border-radius:50%;background:rgba(11,11,11,.7);color:#fff;display:grid;place-content:center;font-size:.9rem}
+.cover.ig:hover .ig-go{background:var(--orange);color:#0B0B0B}
+.collab-tv{position:relative;display:block;width:100%;max-width:640px;aspect-ratio:16/9;padding:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#000;cursor:pointer;margin-bottom:16px;
+  opacity:0;transform:translateY(30px) scale(.96);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1),border-color .3s}
+.collab-tv.in{opacity:1;transform:none}
+.collab-tv:hover{border-color:var(--orange)}
+.collab-tv video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.tv-cap{position:absolute;inset:auto 0 0 0;padding:26px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font-weight:700;font-size:.9rem;text-align:start}
+.projects .proj-art .half{top:18px;inset-inline-end:18px;width:64px}
+.projects .proj-art .proj-img{object-position:center top}

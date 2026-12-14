@@ -78,5 +78,8 @@
     if (window.matchMedia && !matchMedia("(hover: hover)").matches) setTimeout(play, 700);
   }
 
+  /* protect project images */
+  document.addEventListener("contextmenu", e => { if (e.target.closest(".projects") && e.target.matches("img")) e.preventDefault(); });
+
   apply(lang);
 })();
