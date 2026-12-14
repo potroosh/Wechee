@@ -149,7 +149,7 @@ window.I18N = {
     "case.p1": "۱ تا ۲۶ جولای",
     "case.p2": "۲۳ جولای تا ۸ آگوست",
     "case.p3": "۲۹ جولای",
-    "brands.label": "برندهایی که با آن‌ها همکاری داشته‌ایم",
+    "brands.label": "برندهایی که با آن‌ها <span class='accent'>همکاری</span> داشته‌ایم",
     "cases.label": "پروژه‌ها",
     "cases.title": "پشت هر نتیجه، یک <span class='accent'>پروژه واقعی</span>",
     "cases.text": "روی هر پروژه بزنید تا مسیر کار و داشبوردهای واقعی آن را ببینید.",
@@ -166,6 +166,7 @@ window.I18N = {
     "cases.likes": "لایک",
     "cases.shares": "اشتراک‌گذاری",
     "cases.saves": "ذخیره",
+    "brands.kicker": "همکاری‌ها",
     "photo.ph": "عکس شما اینجا قرار می‌گیرد"
   },
 
@@ -314,7 +315,7 @@ window.I18N = {
     "case.p1": "Jul 1 – 26",
     "case.p2": "Jul 23 – Aug 8",
     "case.p3": "Jul 29",
-    "brands.label": "Brands we've collaborated with",
+    "brands.label": "Brands we've <span class='accent'>collaborated</span> with",
     "cases.label": "Projects",
     "cases.title": "Behind every result, a <span class='accent'>real project</span>",
     "cases.text": "Open any project to see how it was done and its real dashboards.",
@@ -331,6 +332,7 @@ window.I18N = {
     "cases.likes": "likes",
     "cases.shares": "shares",
     "cases.saves": "saves",
+    "brands.kicker": "Clients",
     "photo.ph": "Your photo goes here"
   }
 };

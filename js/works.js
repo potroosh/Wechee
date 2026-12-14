@@ -117,6 +117,31 @@
   }));
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !box.classList.contains("open")) document.querySelectorAll(".case-modal.open").forEach(m => { m.classList.remove("open"); document.body.style.overflow = ""; }); });
 
+  /* brands: stepped list, active name big beside the tile, neighbours fade by distance */
+  const sl = document.querySelector(".steplist");
+  if (sl) {
+    const items = [...sl.querySelectorAll(".sl-item")], n = items.length;
+    const ini = sl.querySelector(".sl-ini"), tile = sl.querySelector(".sl-tile");
+    const look = [[1, 1, 0], [.55, .62, .6], [.28, .5, 1], [.1, .44, 1.4]];
+    let idx = 0, prev = items.map(() => 0), hold = false;
+    const place = () => {
+      items.forEach((el, i) => {
+        let d = ((i - idx) % n + n) % n; if (d > n / 2) d -= n;
+        const k = look[Math.min(Math.abs(d), 3)];
+        el.classList.toggle("jump", Math.abs(d - prev[i]) > 2);
+        el.style.setProperty("--d", d); el.style.setProperty("--o", Math.abs(d) > 3 ? 0 : k[0]);
+        el.style.setProperty("--s", k[1]); el.style.setProperty("--b", k[2] + "px");
+        el.classList.toggle("on", d === 0); prev[i] = d;
+      });
+      ini.textContent = items[idx].textContent.trim()[0];
+      tile.classList.remove("tick"); void tile.offsetWidth; tile.classList.add("tick");
+    };
+    place();
+    if (!reduce) setInterval(() => { if (!hold && !document.hidden) { idx = (idx + 1) % n; place(); } }, 1500);
+    sl.addEventListener("mouseenter", () => hold = true);
+    sl.addEventListener("mouseleave", () => hold = false);
+  }
+
   document.addEventListener("wechee:lang", () => { renderChips(); build(); });
   window.addEventListener("resize", () => build());
   renderChips(); build(); requestAnimationFrame(frame);
