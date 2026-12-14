@@ -660,14 +660,14 @@ html[dir="rtl"] .ig-link svg{transform:scaleX(-1)}
 @media (max-width:960px){.brands-grid{grid-template-columns:1fr;gap:12px}}
 
 /* ---------- Brands: showreel stage ---------- */
-.reel-stage{position:relative;height:clamp(200px,26vw,340px);overflow:hidden;direction:ltr;border-block:1px solid var(--line);margin-top:8px}
+.reel-stage{position:relative;height:clamp(170px,20vw,260px);overflow:hidden;direction:ltr;border-block:1px solid var(--line);margin-top:8px}
 .rs-word{position:absolute;top:0;white-space:nowrap;font-family:var(--font-display-en);font-weight:800;
-  font-size:clamp(2.6rem,8.2vw,7.2rem);line-height:1;letter-spacing:-.02em;color:var(--text);display:block}
+  font-size:clamp(2rem,5.8vw,5rem);line-height:1;letter-spacing:-.02em;color:var(--text);display:block}
 .rs-word span{display:inline-block;transform-origin:50% 100%;will-change:transform,opacity}
-.rs-dot{position:absolute;left:0;top:0;width:clamp(16px,1.9vw,30px);height:clamp(16px,1.9vw,30px);border-radius:50%;background:var(--orange);transform-origin:50% 100%;will-change:transform}
+.rs-dot{position:absolute;left:0;top:0;width:clamp(12px,1.4vw,22px);height:clamp(12px,1.4vw,22px);border-radius:50%;background:var(--orange);transform-origin:50% 100%;will-change:transform}
 .rs-line{position:absolute;height:3px;border-radius:3px;background:var(--orange);opacity:.9}
 .rs-count{position:absolute;right:24px;bottom:16px;font-family:var(--font-en);font-size:.8rem;letter-spacing:.1em;color:var(--muted)}
-.rs-list{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:22px;direction:ltr}
+.rs-list{display:none!important;list-style:none;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:22px;direction:ltr}
 .rs-list li{font-family:var(--font-display-en);font-weight:700;font-size:.85rem;color:var(--muted);transition:color .3s}
 .rs-list li.on{color:var(--orange)}
 .reel-stage.static .rs-dot,.reel-stage.static .rs-line{display:none}

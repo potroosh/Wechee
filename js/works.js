@@ -129,7 +129,7 @@
     const cl = x => Math.max(0, Math.min(1, x));
     let cur = -2, layout = [], visible = true, t0 = performance.now(), paused = 0, pauseAt = 0;
 
-    function measure(i) {
+    function rsMeasure(i) {
       const W = rs.clientWidth, D = parseFloat(getComputedStyle(dot).width);
       word.style.fontSize = "";
       word.innerHTML = [...names[i]].map(ch => `<span>${ch === " " ? "&nbsp;" : ch}</span>`).join("");
@@ -145,11 +145,11 @@
       word.appendChild(probe); const bl = probe.offsetTop; probe.remove();
       return { spans, x0, ww, dotX, rel: spans.map(s => dotX - (x0 + s.offsetLeft + s.offsetWidth / 2)), base: top + bl };
     }
-    function frame(now) {
-      if (!visible) { requestAnimationFrame(frame); return; }
+    function rsFrame(now) {
+      if (!visible) { requestAnimationFrame(rsFrame); return; }
       const T = Math.max(0, (now - t0) / 1000) % (N * CYC), i = Math.floor(T / CYC), u = T - i * CYC;
       if (i !== cur) {
-        layout[i] = measure(i); layout[(i + N - 1) % N] = layout[(i + N - 1) % N] || null; cur = i;
+        layout[i] = rsMeasure(i); layout[(i + N - 1) % N] = layout[(i + N - 1) % N] || null; cur = i;
         count.textContent = String(i + 1).padStart(2, "0") + " / " + String(N).padStart(2, "0");
         listEls.forEach((li, k) => li.classList.toggle("on", k === i));
       }
@@ -186,11 +186,11 @@
         sxD = 0.86; syD = 1.18;
       } else if (u > 1.55 && rs._for !== nxt) {
         const keep = word.innerHTML, ks = word.style.cssText;
-        rs._next = measure(nxt).dotX; rs._for = nxt;
+        rs._next = rsMeasure(nxt).dotX; rs._for = nxt;
         word.innerHTML = keep; word.style.cssText = ks; layout[i].spans = [...word.children];
       }
       dot.style.transform = `translate(${x - D / 2}px, ${dotY + y}px) scale(${sxD}, ${syD})`;
-      requestAnimationFrame(frame);
+      requestAnimationFrame(rsFrame);
     }
     if (reduce) {
       rs.classList.add("static");
@@ -201,7 +201,7 @@
         visible = e.isIntersecting;
       })).observe(rs);
       window.addEventListener("resize", () => { cur = -2; rs._for = -1; });
-      requestAnimationFrame(frame);
+      requestAnimationFrame(rsFrame);
     }
   }
 
